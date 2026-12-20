@@ -1,0 +1,8 @@
+node_modules/
+dist/
+# paketi knjiga (oko 100 MB po knjizi) ne idu u git: puni ih `npm run knjige`
+knjige/
+.DS_Store
+Thumbs.db
+.env
+.env.*
