@@ -59,9 +59,11 @@ for (const k of IZDATE) {
   // 2) dugme "Preuzmi kao jedan fajl" ne postoji na platformi (fajl nije kopiran)
   zamijeni(join(dst, "reader.js"), "const zip = web && B.download ?", "const zip = web && B.download && !window.KIDOVERY_PLATFORMA ?");
 
-  // 3) svaka knjiga svoj offline keš (izvorni sw.js i za B02 koristi ime "kidovery-b01-",
-  //    pa bi otvaranje jedne knjige brisalo offline kopiju druge)
-  zamijeni(join(dst, "sw.js"), '"kidovery-b01-"', `"kidovery-${k.id}-"`, 2);
+  // 3) svaka knjiga svoj offline keš. Stari sw.js (prije 2026-12-20) i za B02 koristi ime "kidovery-b01-",
+  //    pa bi otvaranje jedne knjige brisalo offline kopiju druge. Novi sw.js ime pravi sam iz foldera knjige.
+  const sw = join(dst, "sw.js");
+  if (readFileSync(sw, "utf8").includes('"kidovery-b01-"')) zamijeni(sw, '"kidovery-b01-"', `"kidovery-${k.id}-"`, 2);
+  else if (!readFileSync(sw, "utf8").includes("const PREFIX")) throw new Error(`${sw}: nepoznat sw.js, provjeri ime keša`);
 
   console.log(`✓ ${k.id}  ${k.naslov.bs} / ${k.naslov.en}  (${book.spreads.length} rasporeda, izrađeno ${book.built})`);
 }
